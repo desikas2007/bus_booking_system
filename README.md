@@ -1,206 +1,284 @@
-# bus_booking_system
-📋 Project Overview This is a full-stack web application for booking bus tickets online. It's a modern, professional platform that allows users to search for buses, book seats, make payments, and download their tickets. The system includes both user functionality and admin capabilities.
-🏗️ Architecture Overview
-Bus Booking System
-├── Backend (Node.js + Express)
-│   ├── Controllers (Business Logic)
-│   ├── Routes (API Endpoints)
-│   ├── Models (Database Schema)
-│   ├── Middleware (Auth, Validation)
-│   └── SQLite Database
+# Bus Ticket Booking System
+
+A comprehensive full-stack bus ticket booking platform with user authentication, seat selection, booking management, payment integration, PDF e-ticket generation, and admin panel.
+
+## 🎯 Features
+
+### User Features
+- ✅ User Registration & Authentication (JWT)
+- ✅ Search buses by route, date, and destination
+- ✅ Interactive seat selection UI
+- ✅ Real-time seat availability
+- ✅ Instant booking confirmation
+- ✅ Payment processing (Razorpay integration)
+- ✅ PDF e-ticket generation
+- ✅ Booking history and management
+- ✅ Booking cancellation
+- ✅ User profile management
+
+### Admin Features
+- ✅ Admin Dashboard with statistics
+- ✅ Bus management (add/edit)
+- ✅ Route management
+- ✅ Booking monitoring
+- ✅ Revenue analytics
+- ✅ Real-time charts and graphs
+
+## 📋 Project Structure
+
+```
+bus-booking-system/
+├── backend/
+│   ├── models/              # Sequelize models
+│   ├── controllers/         # Business logic
+│   ├── routes/             # API routes
+│   ├── middleware/         # Auth middleware
+│   ├── config/             # Database config
+│   ├── server.js           # Express app
+│   ├── package.json
+│   └── .env
 │
-└── Frontend (React 18)
-    ├── Pages (Search, Booking, MyBookings)
-    ├── Components (Reusable UI)
-    ├── Services (API Communication)
-    ├── Context (Authentication State)
-    └── Tailwind CSS + Framer Motion
-    🛠️ Technology Stack
-    Backend
-Technology	Version	Purpose
-Node.js	LTS	JavaScript runtime
-Express.js	5.2.1	Web framework & API server
-Sequelize	6.35.2	SQLite ORM (Object-Relational Mapper)
-SQLite	Latest	File-based database (no server needed)
-JWT	9.0.3	Authentication tokens
-bcryptjs	3.0.3	Password hashing & security
-jsPDF	2.5.1	PDF ticket generation
-CORS	2.8.6	Cross-Origin Resource Sharing
-dotenv	17.4.2	Environment variables
-nodemon	3.1.14	Auto-reload during development
-Frontend
-Technology	Version	Purpose
-React	18	UI library
-React Router	6	Client-side routing
-Tailwind CSS	3.3.6	Utility-first CSS framework
-Framer Motion	10.16.4	Smooth animations
-react-toastify	9.1.3	Toast notifications
-react-icons	4.12.0	Icon library (Font Awesome, etc.)
-Axios	1.6.2	HTTP client for API calls
-jsPDF	2.5.1	PDF handling
-📊 Database Schema
-6 Tables with Relationships:
-🎯 Key Features
-For Users
-✅ User Registration & Login
+├── frontend/
+│   ├── src/
+│   │   ├── components/     # Reusable components
+│   │   ├── pages/          # Page components
+│   │   ├── services/       # API services
+│   │   ├── context/        # React Context
+│   │   ├── App.js
+│   │   └── index.js
+│   ├── public/
+│   ├── tailwind.config.js
+│   ├── package.json
+│   └── .env
+│
+├── database_setup.sql      # Database schema
+├── README.md
+└── SETUP_GUIDE.md
+```
 
-Secure JWT token-based authentication
-Password encryption with bcryptjs
-Session persistence
-✅ Bus Search
+## 🛠 Tech Stack
 
-Filter by source & destination
-Filter by travel date
-Real-time availability
-✅ Seat Selection
+- **Frontend:** React 18 + Tailwind CSS + Framer Motion
+- **Backend:** Node.js + Express.js + Sequelize ORM
+- **Database:** MySQL
+- **Authentication:** JWT (JSON Web Tokens)
+- **Additional:** jsPDF, Recharts, Axios, React Router v6
 
-Interactive seat grid (color-coded)
-Visual feedback (Available/Booked/Selected)
-Professional animations
-✅ Booking System
+## 📋 Prerequisites
 
-Select seats and confirm booking
-Automatic seat status update
-Booking history tracking
-✅ Payment Integration
+- Node.js (v14+)
+- npm or yarn
+- MySQL Server (v5.7+)
+- Git
 
-Payment processing (Razorpay ready)
-Auto-confirmation on payment
-Payment status tracking
-✅ Ticket Management
+## 🚀 Quick Start
 
-Download tickets as PDF
-Download includes full booking details
-Professional ticket design
-✅ Booking Cancellation
+### 1. Database Setup
 
-Cancel confirmed bookings
-Automatic seat release
-Refund status tracking
-For Admins
-✅ Admin Dashboard
+```bash
+# Open MySQL and run
+mysql -u root -p < database_setup.sql
 
-Add new buses
-Create routes
-View all bookings
-System statistics
-📁 Project File Structure
-🔄 End-to-End User Flow
-1. User Registration & Login
-2. Bus Search
-3. Booking Process
-4. Payment Processing
-5. Ticket Download
-6. Booking Cancellation
-🔐 Security Features
-✅ Authentication
+# Or copy-paste the SQL from database_setup.sql file
+```
 
-JWT tokens with expiration (7 days)
-Secure password hashing using bcryptjs
-Protected API endpoints with middleware
-✅ Authorization
+### 2. Backend Installation
 
-Role-based access (User vs Admin)
-Private routes (require authentication)
-Admin-only endpoints
-✅ Data Validation
+```bash
+cd backend
 
-Server-side input validation
-Email verification format
-Seat availability checks
-🎨 UI/UX Highlights
-Responsive Design
-Mobile-first approach
-Works on all screen sizes
-Tailwind CSS for responsive grid
-Professional Animations
-Framer Motion for smooth transitions
-Hover effects on interactive elements
-Loading spinners with animations
-Fade-in/slide animations for pages
-Color-Coded Seat Selection
-🔵 Blue = Available (clickable)
-🟢 Green = Selected by you
-⚫ Gray = Already booked (disabled)
-Visual Feedback
-Toast notifications for all actions
-Loading states on buttons
-Success/error messages
-Empty state pages with helpful links
-📱 Main Pages
-Page	Purpose	Features
-Login	User authentication	Email/password input, register link
-Register	Create new account	Name, email, password, phone
-Search Buses	Find available buses	Source, destination, date filters
-Booking	Select and confirm seat	Interactive seat grid, booking summary
-My Bookings	View booking history	Download tickets, cancel bookings
-Payment	Process payment	Amount display, payment method selection
-Admin Dashboard	Manage system	Add buses, create routes, view stats
-🚀 API Endpoints (20+)
-Authentication
-POST /auth/register - Create account
-POST /auth/login - Login user
-GET /auth/me - Get current user
-Buses
-GET /buses/search?source=&destination=&date= - Search buses
-GET /buses/:routeId/seats - Get available seats
-GET /buses - Get all buses
-Bookings
-POST /bookings - Create booking
-GET /bookings/my-bookings - Get user's bookings
-DELETE /bookings/:bookingId - Cancel booking
-GET /bookings/:bookingId/ticket - Download PDF ticket
-GET /bookings - Get all bookings (admin)
-Payments
-POST /payments - Create payment
-GET /payments/:paymentId - Get payment details
-Admin
-POST /admin/bus - Add new bus
-POST /admin/route - Create route
-GET /admin/stats - Dashboard statistics
-DELETE /admin/route/:routeId - Delete route
-Users
-GET /users/profile - Get user profile
-PUT /users/profile - Update profile
-🗄️ Database Seeding
-On first run, backend automatically creates:
+# Install dependencies
+npm install
 
-2 Sample Buses
+# Copy environment variables
+cp .env.example .env
 
-AC Bus (40 seats)
-Non-AC Bus (40 seats)
-Sleeper Bus (30 seats)
-2 Sample Routes
+# Update .env with your credentials
+# Edit these in .env:
+# DB_HOST=localhost
+# DB_USER=root
+# DB_PASSWORD=your_password
+# DB_NAME=bus_booking
+# JWT_SECRET=your_secret_key
 
-Mumbai → Delhi (Tomorrow)
-Delhi → Bangalore (Tomorrow)
-100+ Seats (pre-allocated to buses)
+# Start server
+npm run dev
+```
 
-Sample Users (for testing)
+Server runs on `http://localhost:5000`
 
-⚙️ Setup & Running
-Prerequisites
-Node.js installed
-SQLite (built into the project)
-Browser (Chrome/Firefox/Edge)
-Backend Setup
-Frontend Setup
-Environment Variables (.env)
-✨ Current Status
-Component	Status
-Backend API	✅ Fully Functional
-Database	✅ SQLite Configured
-Authentication	✅ JWT Implemented
-Bus Search	✅ Working
-Seat Selection	✅ Professional UI
-Booking System	✅ Complete
-Payment Integration	✅ Ready (Razorpay placeholder)
-Ticket Download	✅ PDF Generation Working
-Admin Panel	✅ Functional
-Error Handling	✅ Comprehensive
-Frontend Build	✅ No Errors
+### 3. Frontend Installation
 
+```bash
+cd frontend
 
+# Install dependencies
+npm install
 
+# Start development server
+npm start
+```
 
+App runs on `http://localhost:3000`
 
+## 📡 API Endpoints
+
+### Authentication
+```
+POST   /api/auth/register
+POST   /api/auth/login
+GET    /api/auth/me
+```
+
+### Buses
+```
+GET    /api/buses/search?source=X&destination=Y&date=Z
+GET    /api/buses/:routeId/seats
+GET    /api/buses
+```
+
+### Bookings
+```
+POST   /api/bookings
+GET    /api/bookings/my-bookings
+DELETE /api/bookings/:bookingId
+GET    /api/bookings/:bookingId/ticket
+GET    /api/bookings (admin)
+```
+
+### Payments
+```
+POST   /api/payments
+GET    /api/payments/:paymentId
+```
+
+### Admin
+```
+POST   /api/admin/bus
+POST   /api/admin/route
+GET    /api/admin/stats
+DELETE /api/admin/route/:routeId
+```
+
+### Users
+```
+GET    /api/users/profile
+PUT    /api/users/profile
+```
+
+## 🗄 Database Schema
+
+### Tables
+- **users** - User accounts and credentials
+- **buses** - Bus information
+- **routes** - Bus routes with timings
+- **seats** - Seat details
+- **bookings** - Booking records
+- **payments** - Payment transactions
+
+## 🔐 Authentication
+
+Uses JWT tokens stored in localStorage. Protected routes require valid token.
+
+```javascript
+Authorization: Bearer <token>
+```
+
+## 🎨 UI Components
+
+- Responsive Navigation Bar
+- Interactive Bus Search Form
+- Seat Selection Grid
+- Booking Cards
+- Admin Dashboard with Charts
+- User Profile Section
+- Footer with Links
+
+## 📱 Responsive Design
+
+- Mobile-first approach
+- Tailwind CSS responsive utilities
+- Works on all devices (320px - 2560px+)
+
+## 🚀 Deployment
+
+### Backend (Heroku/Render)
+```bash
+git push heroku main
+```
+
+### Frontend (Vercel/Netlify)
+```bash
+npm run build
+# Deploy build folder
+```
+
+## 🔧 Configuration
+
+### Environment Variables
+
+**Backend (.env)**
+```
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=password
+DB_NAME=bus_booking
+DB_PORT=3306
+JWT_SECRET=your_secret_key
+JWT_EXPIRE=7d
+PORT=5000
+NODE_ENV=development
+RAZORPAY_KEY_ID=your_key
+RAZORPAY_KEY_SECRET=your_secret
+```
+
+**Frontend (.env)**
+```
+REACT_APP_API_URL=http://localhost:5000/api
+```
+
+## 🐛 Troubleshooting
+
+### Port Already in Use
+```bash
+# Windows
+netstat -ano | findstr :5000
+taskkill /PID <PID> /F
+
+# Linux/Mac
+lsof -i :5000
+kill -9 <PID>
+```
+
+### Database Connection Error
+- Ensure MySQL is running
+- Verify credentials in .env
+- Check database exists
+
+### Module Not Found
+```bash
+npm cache clean --force
+rm -rf node_modules package-lock.json
+npm install
+```
+
+## 📚 Additional Resources
+
+- See [SETUP_GUIDE.md](SETUP_GUIDE.md) for detailed setup instructions
+- See [database_setup.sql](database_setup.sql) for database schema
+
+## 🤝 Contributing
+
+Feel free to submit issues and enhancement requests!
+
+## 📄 License
+
+ISC
+
+## 👨‍💻 Author
+
+Bus Booking System Development Team
+
+---
+
+**Last Updated:** April 28, 2026
